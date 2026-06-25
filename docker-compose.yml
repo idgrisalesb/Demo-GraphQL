@@ -24,7 +24,10 @@ services:
     healthcheck:
       test:
         - "CMD-SHELL"
-        - "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b"
+        # NOTA: usar $$ para que Compose NO interpole la variable; debe expandirla el shell
+        # del contenedor (que sí tiene MSSQL_SA_PASSWORD). Con un solo $ Compose lo sustituía
+        # por vacío → el healthcheck logueaba con clave vacía → "unhealthy" falso positivo.
+        - "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b"
       interval: 10s
       timeout: 5s
       start_period: 20s
