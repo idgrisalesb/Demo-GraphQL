@@ -1,0 +1,6 @@
+# Artefactos de compilación .NET (NO versionar — los fuentes sí)
+bin/
+obj/
+
+# Secretos locales
+.env
