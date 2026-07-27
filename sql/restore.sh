@@ -7,6 +7,17 @@ set -euo pipefail
 CONTAINER="pos-sqlserver"
 DB_NAME="G70401"
 BAK_PATH="/backup/G70401.bak"
+
+# Lee .env de la raíz del repo (misma fuente que docker compose) para no tener que
+# exportar SA_PASSWORD a mano; la variable del entorno, si ya viene, gana.
+ENV_FILE="$(dirname "$0")/../.env"
+if [ -f "$ENV_FILE" ]; then
+  set -a
+  # shellcheck disable=SC1090
+  . "$ENV_FILE"
+  set +a
+fi
+
 SA_PASSWORD="${SA_PASSWORD:-PosDemo!Str0ngPass}"
 SQLCMD="/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P ${SA_PASSWORD} -b"
 

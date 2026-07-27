@@ -19,8 +19,9 @@ services:
       - "1433:1433"
     volumes:
       - pos-mssql-data:/var/opt/mssql
-      # Carpeta del host con G70401.bak (override con POS_BACKUP_DIR si está en otra ruta).
-      - "${POS_BACKUP_DIR:-/home/idgrisalesbv/Descargas/BD_POS}:/backup:ro"
+      # Carpeta del host con G70401.bak. Por defecto ./backup (dentro del repo, gitignorada);
+      # apunta POS_BACKUP_DIR en .env si tu backup vive en otra ruta.
+      - "${POS_BACKUP_DIR:-./backup}:/backup:ro"
     healthcheck:
       test:
         - "CMD-SHELL"

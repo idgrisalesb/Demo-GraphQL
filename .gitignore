@@ -4,3 +4,7 @@ obj/
 
 # Secretos locales
 .env
+
+# Backup de la BD (8+ GB) y logs locales
+backup/
+*.log
